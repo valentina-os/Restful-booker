@@ -42,4 +42,14 @@ public class BookingApi extends BaseApi {
                 .filters(List.of(new RequestLoggingFilter(), new ResponseLoggingFilter()))
                 .delete(apiUrl + id);
     }
+
+    public static Response updateBooking(int id, String tokenValue, Booking payload) {
+        return given()
+                .header("Cookie", "token=" + tokenValue)
+                .contentType(ContentType.JSON)
+                .body(payload)
+                .when()
+                .filters(List.of(new RequestLoggingFilter(), new ResponseLoggingFilter()))
+                .put(apiUrl + id);
+    }
 }

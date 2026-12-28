@@ -9,6 +9,7 @@ public class Auth {
     @JsonProperty
     private String password;
 
+
     public String getUsername() {
         return username;
     }
